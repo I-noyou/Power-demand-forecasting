@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    volumes: [".:/app"]
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+    ports: ["8501:8501"]
+    environment:
+      POWER_FORECAST_API_URL: http://api:8000
+    depends_on: [api]
+    volumes: [".:/app"]
+  trainer:
+    build: .
+    command: sh -c "python scripts/generate_demo_data.py && python scripts/train.py"
+    profiles: ["training"]
+    volumes: [".:/app"]

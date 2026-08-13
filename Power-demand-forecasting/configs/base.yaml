@@ -1,0 +1,11 @@
+{
+  "project": {"name": "Power Demand Forecasting for NTPC Korba Beneficiary States", "timezone": "Asia/Kolkata", "random_seed": 42, "dataset_version": "demo-synthetic-v1", "feature_version": "v1"},
+  "data": {"raw_path": "data/raw/demo_hourly_demand.csv", "processed_path": "data/processed/clean_demand.csv", "frequency": "h", "minimum_history_hours": 336},
+  "states": ["State_A", "State_B", "State_C"],
+  "forecast": {"allowed_horizons_hours": [1, 6, 24, 48, 168, 720], "primary_horizons_hours": [24, 168], "interval_coverage": 0.9},
+  "features": {"lags": [1, 2, 3, 6, 12, 24, 48, 72, 168], "rolling_windows": [3, 6, 12, 24, 48, 168]},
+  "models": {"candidates": ["naive", "seasonal_naive", "moving_average", "linear_regression", "random_forest"], "selection_metric": "wape", "seasonal_period": 168, "moving_average_window": 24, "random_forest_estimators": 150},
+  "evaluation": {"train_fraction": 0.7, "validation_fraction": 0.15, "min_train_hours": 720, "validation_windows": 3, "validation_horizon_hours": 24},
+  "monitoring": {"max_wape": 0.15, "max_data_quality_error_rate": 0.02, "drift_zscore_threshold": 3.0},
+  "alerts": {"enabled": false, "forecast_peak_mw": 10000}
+}

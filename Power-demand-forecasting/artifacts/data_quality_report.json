@@ -1,0 +1,20 @@
+{
+  "row_count": 6480,
+  "states": [
+    "State_A",
+    "State_B",
+    "State_C"
+  ],
+  "missing_timestamps": 0,
+  "duplicate_timestamps": 0,
+  "invalid_demand_values": 0,
+  "negative_demand_values": 0,
+  "abnormal_spikes": 0,
+  "abnormal_drops": 0,
+  "missing_weather_values": 0,
+  "missing_state_values": 0,
+  "inconsistent_intervals": 0,
+  "timezone_inconsistencies": 0,
+  "issues": [],
+  "error_count": 0
+}
